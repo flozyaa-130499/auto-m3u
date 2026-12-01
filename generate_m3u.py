@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 import requests
 
@@ -8,8 +8,14 @@ FIXTURES_URL = (
 )
 LIVE_SOURCES_URL_TEMPLATE = "https://api.cdnsport.xyz/fixtures/{match_id}/live-sources"
 
-# Gunakan tanggal hari ini (UTC) atau ganti ke string tetap seperti "2026-12-02"
-TARGET_DATE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+# Zona waktu WIB (UTC+7); atau ganti ke string tetap seperti "2026-12-02" bila perlu
+WIB = timezone(timedelta(hours=7))
+TARGET_DATE = datetime.now(WIB).strftime("%Y-%m-%d")
+
+# Filter liga tertentu (kosongkan [] untuk mengambil semua liga).
+# Bisa mencocokkan sebagian atau penuh nama liga maupun slug liga, misal:
+# ALLOWED_LEAGUES = ["DFB Pokal", "Turkish Cup", "Premier League"]
+ALLOWED_LEAGUES: list[str] = []
 
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -20,7 +26,7 @@ DEFAULT_REFERER = "https://pitch369.livenobar.cc/"
 # Ambil sumber live hanya untuk pertandingan yang sedang live atau has_live=True
 ONLY_LIVE_SOURCES = True
 
-# Batas halaman fixtures yang dipindai per run (sesuaikan bila ingin memindai lebih banyak halaman)
+# Batas halaman fixtures yang dipindai per run
 MAX_PAGES = 2
 
 # Set True jika nilai User-Agent dan Referer pada URL|... ingin di-URL-encode
@@ -34,6 +40,22 @@ def get_headers() -> dict:
         "User-Agent": DEFAULT_USER_AGENT,
         "Referer": DEFAULT_REFERER,
     }
+
+
+def is_league_allowed(league: dict) -> bool:
+    if not ALLOWED_LEAGUES:
+        return True
+
+    league_name = (league.get("name") or "").strip().lower()
+    league_slug = (league.get("slug") or "").strip().lower()
+
+    for allowed in ALLOWED_LEAGUES:
+        target = allowed.strip().lower()
+        if not target:
+            continue
+        if target in league_name or target in league_slug:
+            return True
+    return False
 
 
 def format_stream_url(url: str, user_agent: str, referer: str) -> str:
@@ -107,6 +129,11 @@ def main():
                 match_id = match.get("id")
                 if not match_id or match_id in seen_ids:
                     continue
+
+                league = match.get("league") or {}
+                if not is_league_allowed(league):
+                    continue
+
                 seen_ids.add(match_id)
 
                 status = match.get("status", "")
@@ -138,15 +165,15 @@ def main():
             continue
 
         base_title = build_match_title(match)
-        league_name = match.get("league", {}).get("name", "Football")
+        league_name = (match.get("league") or {}).get("name", "Football")
         logo = (
-            match.get("league", {}).get("logo")
-            or match.get("home_team", {}).get("logo")
+            (match.get("league") or {}).get("logo")
+            or (match.get("home_team") or {}).get("logo")
             or ""
         )
 
         for idx, src in enumerate(sources, start=1):
-            raw_url = src.get("stream_url", "").strip()
+            raw_url = (src.get("stream_url") or "").strip()
             if not raw_url:
                 continue
 
