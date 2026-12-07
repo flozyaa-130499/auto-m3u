@@ -13,7 +13,7 @@
     <title>Acara Pagi Channel Tes 1</title>
     <desc>Acara pagi contoh untuk Channel Tes 1.</desc>
   </programme>
-  <programme start="2026120710000 +0700" stop="20261207110000 +0700" channel="tes1">
+  <programme start="20261207100000 +0700" stop="20261207110000 +0700" channel="tes1">
     <title>Acara Siang Channel Tes 1</title>
     <desc>Acara siang contoh untuk Channel Tes 1.</desc>
   </programme>
@@ -21,7 +21,7 @@
     <title>Acara Pagi Channel Belajar 1</title>
     <desc>Acara pagi contoh untuk Channel Belajar 1.</desc>
   </programme>
-  <programme start="2026120710000 +0700" stop="202612071100000 +0700" channel="belajar1">
+  <programme start="20261207100000 +0700" stop="20261207110000 +0700" channel="belajar1">
     <title>Acara Siang Channel Belajar 1</title>
     <desc>Acara siang contoh untuk Channel Belajar 1.</desc>
   </programme>
@@ -29,7 +29,7 @@
     <title>Acara satwa pagi</title>
     <desc>Acara pagi contoh untuk Real wild.</desc>
   </programme>
-  <programme start="2026120710000 +0700" stop="202612071100000 +0700" channel="channel1">
+  <programme start="20261207100000 +0700" stop="20261207110000 +0700" channel="channel1">
     <title>Acara satwa siang</title>
     <desc>Acara siang contoh untuk Real wild.</desc>
   </programme>
