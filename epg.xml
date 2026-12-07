@@ -10,11 +10,11 @@
     <display-name>Real wild</display-name>
   </channel>
   <programme start="20261207090000 +0700" stop="20261207100000 +0700" channel="channel1">
-    <title>Acara Pagi Inews</title>
+    <title>Acara satwa pagi</title>
     <desc>Contoh jadwal acara buatan sendiri untuk belajar EPG.</desc>
   </programme>
   <programme start="20261207100000 +0700" stop="20261207110000 +0700" channel="channel1">
-    <title>Berita Siang Inews</title>
+    <title>acara satwa siang</title>
     <desc>Contoh acara kedua, mulai tepat setelah acara pertama selesai.</desc>
   </programme>
 </tv>
