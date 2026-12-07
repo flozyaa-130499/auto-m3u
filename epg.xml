@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv>
+  <channel id="tes1">
+    <display-name>Channel Tes 1</display-name>
+  </channel>
+  <channel id="belajar1">
+    <display-name>Channel Belajar 1</display-name>
+  </channel>
+  <channel id="resmi1">
+    <display-name>Inews Tv</display-name>
+  </channel>
+  <programme start="20261207090000 +0700" stop="20261207100000 +0700" channel="resmi1">
+    <title>Acara Pagi Inews</title>
+    <desc>Contoh jadwal acara buatan sendiri untuk belajar EPG.</desc>
+  </programme>
+  <programme start="20261207100000 +0700" stop="20261207110000 +0700" channel="resmi1">
+    <title>Berita Siang Inews</title>
+    <desc>Contoh acara kedua, mulai tepat setelah acara pertama selesai.</desc>
+  </programme>
+</tv>
