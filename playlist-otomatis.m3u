@@ -1,7 +1,7 @@
 #EXTM3U x-tvg-url="https://raw.githubusercontent.com/flozyaa-130499/auto-m3u/refs/heads/main/epg.xml"
 #EXTINF:-1 tvg-id="belajar1" tvg-logo="https://contoh.com/logo-belajar.png" group-title="Belajar",Channel Belajar 1
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
-#EXTINF:-1 tvg-id="resmi1" tvg-logo="https://raw.githubusercontent.com/windozalmi/Galery-Saya/refs/heads/Playlist/real%20wild.png" group-title="Nasional",Real wild
+#EXTINF:-1 tvg-id="channel1" tvg-logo="https://raw.githubusercontent.com/windozalmi/Galery-Saya/refs/heads/Playlist/real%20wild.png" group-title="Dokumenter",Real wild
 https://linear-80.frequency.stream/dist/plex/80/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="tes1" tvg-logo="https://contoh.com/logo-tes.png" group-title="Tes",Channel Tes 1
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
