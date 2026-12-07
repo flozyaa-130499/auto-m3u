@@ -1,0 +1,3 @@
+#EXTM3U x-tvg-url="https://raw.githubusercontent.com/flozyaa-130499/auto-m3u/refs/heads/main/epg.xml"
+#EXTINF:-1 tvg-id="tes1" tvg-logo="https://contoh.com/logo-tes.png" group-title="Tes",Channel Tes 1
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
